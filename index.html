@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Characters That Sing</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#111, #1a1a2e);
+  color: white;
+  text-align: center;
+}
+h1 {
+  margin-top: 20px;
+}
+.monster {
+  display: inline-block;
+  margin: 15px;
+  padding: 20px;
+  background: #222;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 120px;
+}
+.monster.active {
+  background: #00ffcc;
+  transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<h1>🎵 Characters That Sing</h1>
+<p>Activa personajes para crear música</p>
+
+<div class="monster" onclick="toggle(0)">🥁 Beat</div>
+<div class="monster" onclick="toggle(1)">🎸 Bajo</div>
+<div class="monster" onclick="toggle(2)">🎤 Voz</div>
+<div class="monster" onclick="toggle(3)">✨ FX</div>
+
+<script>
+let sounds = [
+  new Audio("https://www.soundjay.com/button/beep-07.wav"),
+  new Audio("https://www.soundjay.com/button/beep-08b.wav"),
+  new Audio("https://www.soundjay.com/button/beep-10.wav"),
+  new Audio("https://www.soundjay.com/button/beep-09.wav")
+];
+
+let active = [false, false, false, false];
+
+function toggle(i) {
+  let el = document.getElementsByClassName("monster")[i];
+  active[i] = !active[i];
+
+  if(active[i]) {
+    sounds[i].loop = true;
+    sounds[i].play();
+    el.classList.add("active");
+  } else {
+    sounds[i].pause();
+    sounds[i].currentTime = 0;
+    el.classList.remove("active");
+  }
+}
+</script>
+
+</body>
+</html>
